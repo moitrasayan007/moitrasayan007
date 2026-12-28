@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 258" width="1000" height="258" role="img" aria-label="Sayan Kumar Moitra — Platform engineering, Kubernetes and AWS">
+<defs>
+<linearGradient id="bg" x2="1" y2=".45"><stop stop-color="#081427"/><stop offset="1" stop-color="#102854"/></linearGradient>
+<linearGradient id="cap" x2="1" y2=".6"><stop stop-color="#8cf5ff"/><stop offset="1" stop-color="#4897ff"/></linearGradient>
+<pattern id="grid" width="60" height="34" patternUnits="userSpaceOnUse"><path d="M0 17L30 0L60 17L30 34Z" fill="none" stroke="#78b4ff" stroke-opacity=".16"/><circle cx="30" cy="0" r="1.4" fill="#6095dd"/></pattern>
+<linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient>
+<mask id="fadeGrid"><rect x="430" width="570" height="258" fill="url(#fade)"/></mask>
+<clipPath id="frame"><rect width="1000" height="258" rx="18"/></clipPath>
+</defs><g clip-path="url(#frame)">
+<rect width="1000" height="258" fill="url(#bg)"/><rect width="1000" height="258" fill="url(#grid)" mask="url(#fadeGrid)"/>
+<g font-family="Menlo, monospace" font-size="15" fill="#76efdc" letter-spacing="2.5">
+<path d="M48 57l8 7-8 7m13 0h11" fill="none" stroke="#76efdc" stroke-width="3"/>
+<text x="86" y="70">PLATFORM ENGINEERING</text></g>
+<g font-family="Arial, sans-serif"><text x="44" y="140" font-size="52" fill="#f3f8ff" font-weight="700" letter-spacing="-1.6">Sayan Kumar Moitra</text>
+<text x="48" y="190" fill="#bccfed" font-size="23">Kubernetes   ·   AWS   ·   GitOps</text></g>
+<g stroke="#52d5eb" fill="none" stroke-width="2" stroke-linejoin="round">
+<path d="M545 189l119-67 108 61 111-63 126 71M663 122l111-63 109 61M775 183v35l69 39M774 59V27l54-31"/>
+<path stroke-dasharray="3 6" d="M580 43l194 110 180-102M602 213l172-96 184 104"/></g><g transform="translate(774 47)" stroke-linejoin="round" stroke-width="1.5">
+ <path d="M-34 0L0 19.040000000000003v22l-34 -19.040000000000003Z" fill="#184490" stroke="#5989e9"/>
+ <path d="M34 0L0 19.040000000000003v22l34 -19.040000000000003Z" fill="#0d2e66" stroke="#4878cd"/>
+ <path d="M-34 0L0 -19.040000000000003L34 0L0 19.040000000000003Z" stroke="#b6f6ff" fill="url(#cap)"/>
+ <path d="M7 25.040000000000003l18.02 -10.091200000000002" stroke="#60eed6" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(663 101)" stroke-linejoin="round" stroke-width="1.5">
+ <path d="M-38 0L0 21.28v23l-38 -21.28Z" fill="#184490" stroke="#5989e9"/>
+ <path d="M38 0L0 21.28v23l38 -21.28Z" fill="#0d2e66" stroke="#4878cd"/>
+ <path d="M-38 0L0 -21.28L38 0L0 21.28Z" stroke="#b6f6ff" fill="url(#cap)"/>
+ <path d="M7 27.28l20.14 -11.278400000000001" stroke="#60eed6" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(883 101)" stroke-linejoin="round" stroke-width="1.5">
+ <path d="M-38 0L0 21.28v23l-38 -21.28Z" fill="#184490" stroke="#5989e9"/>
+ <path d="M38 0L0 21.28v23l38 -21.28Z" fill="#0d2e66" stroke="#4878cd"/>
+ <path d="M-38 0L0 -21.28L38 0L0 21.28Z" stroke="#b6f6ff" fill="url(#cap)"/>
+ <path d="M7 27.28l20.14 -11.278400000000001" stroke="#60eed6" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(774 145)" stroke-linejoin="round" stroke-width="1.5">
+ <path d="M-65 0L0 36.400000000000006v26l-65 -36.400000000000006Z" fill="#184490" stroke="#5989e9"/>
+ <path d="M65 0L0 36.400000000000006v26l65 -36.400000000000006Z" fill="#0d2e66" stroke="#4878cd"/>
+ <path d="M-65 0L0 -36.400000000000006L65 0L0 36.400000000000006Z" stroke="#b6f6ff" fill="#3988ff"/>
+ <path d="M7 42.400000000000006l34.45 -19.292000000000005" stroke="#60eed6" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(774 108)" stroke-linejoin="round" stroke-width="1.5">
+ <path d="M-65 0L0 36.400000000000006v26l-65 -36.400000000000006Z" fill="#184490" stroke="#5989e9"/>
+ <path d="M65 0L0 36.400000000000006v26l65 -36.400000000000006Z" fill="#0d2e66" stroke="#4878cd"/>
+ <path d="M-65 0L0 -36.400000000000006L65 0L0 36.400000000000006Z" stroke="#b6f6ff" fill="url(#cap)"/>
+ <path d="M7 42.400000000000006l34.45 -19.292000000000005" stroke="#60eed6" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(774 72)" stroke-linejoin="round" stroke-width="1.5">
+ <path d="M-65 0L0 36.400000000000006v26l-65 -36.400000000000006Z" fill="#184490" stroke="#5989e9"/>
+ <path d="M65 0L0 36.400000000000006v26l65 -36.400000000000006Z" fill="#0d2e66" stroke="#4878cd"/>
+ <path d="M-65 0L0 -36.400000000000006L65 0L0 36.400000000000006Z" stroke="#b6f6ff" fill="#64eed2"/>
+ <path d="M7 42.400000000000006l34.45 -19.292000000000005" stroke="#60eed6" stroke-width="3" stroke-linecap="round"/></g><path d="M748 68l12 7-12 7m18 0h25" stroke="#0d4466" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="594" cy="161" r="5" fill="#72f7dc" stroke="#174080" stroke-width="2"/><circle cx="691" cy="75" r="5" fill="#72f7dc" stroke="#174080" stroke-width="2"/><circle cx="863" cy="63" r="5" fill="#72f7dc" stroke="#174080" stroke-width="2"/><circle cx="930" cy="147" r="5" fill="#72f7dc" stroke="#174080" stroke-width="2"/><circle cx="775" cy="218" r="5" fill="#72f7dc" stroke="#174080" stroke-width="2"/><circle cx="847" cy="175" r="5" fill="#72f7dc" stroke="#174080" stroke-width="2"/></g></svg>

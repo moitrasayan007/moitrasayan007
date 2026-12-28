@@ -1,0 +1,93 @@
+import { execFileSync } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
+
+const login = 'moitrasayan007';
+const home = 'https://github.com/' + login;
+const projects = [
+  ['argoproj/argo-cd',31982,'Argo CD','Check sync windows against the current operation'],
+  ['aws/aws-cdk',40275,'AWS CDK','Select a task definition revision for a staged CodeDeploy migration'],
+  ['kubernetes-sigs/karpenter',3808,'Karpenter','Test the threshold for spot-to-spot consolidation'],
+  ['aws/karpenter-provider-aws',10117,'Karpenter AWS','Generate the GPU instance table from provider metadata'],
+  ['kubernetes-sigs/krew-index',6940,'Krew','Submit Podclue to the kubectl plugin index'],
+];
+
+const api = (...args) => JSON.parse(execFileSync('gh',['api',...args],{encoding:'utf8'}));
+const fields = projects.map(([repo,num],i)=>{
+  const [owner,name] = repo.split('/');
+  return `r${i}:repository(owner:"${owner}",name:"${name}"){pullRequest(number:${num}){state}}`;
+});
+const {data} = api('graphql','-f',`query=query {
+ user(login:"${login}"){contributionsCollection{contributionCalendar{
+   totalContributions weeks{contributionDays{weekday contributionLevel}}}}}
+ repository(owner:"${login}",name:"kubectl-podclue"){latestRelease{tagName}}
+ ${fields.join('\n')}
+}`);
+const merged = api('search/issues?q=author:'+login+'+is:public+is:pr+is:merged&sort=updated&per_page=3');
+const release = data.repository.latestRelease?.tagName;
+const calendar = data.user.contributionsCollection.contributionCalendar;
+const levels = ['NONE','FIRST_QUARTILE','SECOND_QUARTILE','THIRD_QUARTILE','FOURTH_QUARTILE'];
+const colors = ['#193051','#24558f','#347ed6','#48c8de','#70f3d2'];
+const cells = [];
+const path = [];
+calendar.weeks.forEach(({contributionDays},i)=>{
+  const x=30+17*i;
+  for(const d of contributionDays){
+    const y=74+d.weekday*17;
+    const fill=colors[levels.indexOf(d.contributionLevel)] ?? colors[0];
+    cells.push(`<rect x="${x}" y="${y}" width="13" height="13" rx="3" fill="${fill}"/>`);
+  }
+  const mid = contributionDays.find(d=>d.weekday===3);
+  if(mid)path.push([x+6.5,80.5+17*(3+Math.round(2*Math.sin(i*.48)))].join(','));
+});
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="960" height="216" viewBox="0 0 960 216">
+<style>@keyframes travel{to{stroke-dashoffset:-1200}}.trail{animation:travel 20s linear infinite}@media(prefers-reduced-motion:reduce){.trail{display:none}}</style>
+<rect width="960" height="216" rx="15" fill="#09182e"/>
+<g fill="#eef7ff" font-family="Arial, sans-serif" font-size="21">
+<text x="30" y="44" font-weight="bold">${calendar.totalContributions} contributions in the past year</text>
+<text x="929" y="44" text-anchor="end" fill="#70f3d2">${merged.total_count} public PRs merged overall</text></g>
+${cells.join('\n')}
+<polyline class="trail" points="${path.join(' ')}" stroke="#ebfffb" stroke-opacity=".82" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="28 1172"/>
+</svg>`;
+const rows = projects.map(([repo,num,name,summary],i)=>{
+  const state=data['r'+i].pullRequest.state.toLowerCase();
+  return `| [${name} #${num}](https://github.com/${repo}/pull/${num}) | ${summary} | ${state[0].toUpperCase()+state.slice(1)} |`;
+});
+const recent = merged.items.map(({html_url:url})=>{
+  if(!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/pull\/\d+$/.test(url))throw Error('Unexpected PR URL');
+  const [, , ,org,repo,,num]=url.split('/');
+  return `[${org}/${repo}#${num}](${url})`;
+});
+const readme=`![Sayan Kumar Moitra · Platform engineering · Kubernetes, AWS and GitOps](assets/banner.svg)
+
+I build tools for teams running Kubernetes on AWS. I’m particularly interested in how operators diagnose failing Pods, verify a fix, and keep infrastructure changes reviewable.
+
+[Read my writing on Medium](https://medium.com/@moitrasayan007) · [Browse my pull requests](https://github.com/pulls?q=is%3Apr+author%3Amoitrasayan007+is%3Apublic)
+
+![Kubernetes, AWS, Go, Docker, Terraform and Argo CD](assets/tools.svg)
+
+## Projects
+
+| Project | What you can do |
+| --- | --- |
+| [**Podclue**](${home}/kubectl-podclue) | Compare a Pod before and after a fix. Detect a replacement even when the name stays the same. |
+| [**Agentic GitOps**](${home}/agentic-gitops-demo) | Follow an incident from a read-only EKS diagnosis to a Helm change reviewed in Git. |
+| [**Pod Lens**](${home}/pod-lens) | Investigate a stuck Pod using Docker MCP and a local model. |
+| [**Nitro Sandboxes on EKS**](${home}/nitro-sandbox-eks) | Compare workload isolation and confidential computing on EKS Auto Mode. |
+| **Backstage templates** | Provision [EKS with AWS CDK](${home}/backstage-eks-cdk/tree/main/examples/eks-cdk-template) or [EC2 with Terraform](${home}/backstage-ec2-provisioner). |
+
+${release && /^v[0-9.]+$/.test(release) ? `[Download Podclue ${release}](${home}/kubectl-podclue/releases/latest) · [Try the offline terminal demo](${home}/kubectl-podclue/blob/main/demo.sh)` : ''}
+
+## Open source
+
+| Pull request | Contribution | Status |
+| --- | --- | --- |
+${rows.join('\n')}
+
+![GitHub activity over the last year and total public pull requests merged](assets/activity.svg)
+
+**Recent merges** · ${recent.join(' · ')}
+
+<sub>Updated ${new Date().toISOString().slice(0,10)} UTC · [How this profile updates](${home}/${login}/blob/main/scripts/refresh.mjs)</sub>
+`;
+writeFileSync('assets/activity.svg',svg+'\n');
+writeFileSync('README.md',readme);
