@@ -18,7 +18,7 @@ const fields = projects.map(([repo,num],i)=>{
 });
 const {data} = api('graphql','-f',`query=query {
  user(login:"${login}"){contributionsCollection{contributionCalendar{
-   totalContributions weeks{contributionDays{weekday contributionLevel}}}}}
+   totalContributions weeks{contributionDays{date weekday contributionLevel}}}}}
  repository(owner:"${login}",name:"kubectl-podclue"){latestRelease{tagName}}
  ${fields.join('\n')}
 }`);
@@ -27,13 +27,44 @@ const release = data.repository.latestRelease?.tagName;
 const calendar = data.user.contributionsCollection.contributionCalendar;
 const levels = ['NONE','FIRST_QUARTILE','SECOND_QUARTILE','THIRD_QUARTILE','FOURTH_QUARTILE'];
 const colors = ['#193051','#24558f','#347ed6','#48c8de','#70f3d2'];
+
+// GitHub's signed-out profile and GraphQL can report different totals.
+// Use the public total and day levels together only for a complete matching calendar.
+async function publicCalendar() {
+  const response = await fetch(`https://github.com/users/${login}/contributions`, {
+    headers: {'Accept-Language': 'en'},
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!response.ok) throw Error(`HTTP ${response.status}`);
+  const html = await response.text();
+  const heading = html.match(/<h2[^>]*id="js-contribution-activity-description"[^>]*>\s*([\d,]+)\s+contributions?\s+in\s+the\s+last\s+year\s*<\/h2>/i);
+  const total = Number(heading?.[1].replaceAll(',', ''));
+  const days = new Map();
+  for (const [tag] of html.matchAll(/<td\b[^>]*>/g)) {
+    const date = tag.match(/data-date="(\d{4}-\d{2}-\d{2})"/)?.[1];
+    const level = tag.match(/data-level="([0-4])"/)?.[1];
+    if (date && level !== undefined) days.set(date, Number(level));
+  }
+  const expected = calendar.weeks.flatMap(week => week.contributionDays);
+  if (!Number.isSafeInteger(total) || expected.length !== days.size || !expected.every(d => days.has(d.date))) {
+    throw Error('Public calendar is incomplete or covers different dates');
+  }
+  return {total, days};
+}
+
+const profile = await publicCalendar().catch(error => {
+  console.warn('Using GraphQL calendar instead:', error.message);
+  return null;
+});
+const total = profile?.total ?? calendar.totalContributions;
+console.log(`Calendar source: ${profile ? 'public profile' : 'GraphQL'} (${total} contributions)`);
 const cells = [];
 const path = [];
 calendar.weeks.forEach(({contributionDays},i)=>{
   const x=30+17*i;
   for(const d of contributionDays){
     const y=74+d.weekday*17;
-    const fill=colors[levels.indexOf(d.contributionLevel)] ?? colors[0];
+    const fill=colors[profile?.days.get(d.date) ?? levels.indexOf(d.contributionLevel)] ?? colors[0];
     cells.push(`<rect x="${x}" y="${y}" width="13" height="13" rx="3" fill="${fill}"/>`);
   }
   const mid = contributionDays.find(d=>d.weekday===3);
@@ -43,7 +74,7 @@ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="960" height="216" view
 <style>@keyframes travel{to{stroke-dashoffset:-1200}}.trail{animation:travel 20s linear infinite}@media(prefers-reduced-motion:reduce){.trail{display:none}}</style>
 <rect width="960" height="216" rx="15" fill="#09182e"/>
 <g fill="#eef7ff" font-family="Arial, sans-serif" font-size="21">
-<text x="30" y="44" font-weight="bold">${calendar.totalContributions} contributions in the past year</text>
+<text x="30" y="44" font-weight="bold">${total} contributions in the past year</text>
 <text x="929" y="44" text-anchor="end" fill="#70f3d2">${merged.total_count} public PRs merged overall</text></g>
 ${cells.join('\n')}
 <polyline class="trail" points="${path.join(' ')}" stroke="#ebfffb" stroke-opacity=".82" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="28 1172"/>
