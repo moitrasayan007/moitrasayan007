@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 
 const login = 'moitrasayan007';
@@ -79,6 +80,10 @@ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="960" height="216" view
 ${cells.join('\n')}
 <polyline class="trail" points="${path.join(' ')}" stroke="#ebfffb" stroke-opacity=".82" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="28 1172"/>
 </svg>`;
+// GitHub's relative /raw/ redirect drops query parameters. Link directly so
+// every changed snapshot gets a fresh cache key, even on same-day reruns.
+const imageVersion = createHash('sha256').update(svg + '\n').digest('hex').slice(0, 16);
+const activityUrl = `https://raw.githubusercontent.com/${login}/${login}/main/assets/activity.svg?v=${imageVersion}`;
 const rows = projects.map(([repo,num,name,summary],i)=>{
   const state=data['r'+i].pullRequest.state.toLowerCase();
   return `| [${name} #${num}](https://github.com/${repo}/pull/${num}) | ${summary} | ${state[0].toUpperCase()+state.slice(1)} |`;
@@ -114,7 +119,7 @@ ${release && /^v[0-9.]+$/.test(release) ? `[Download Podclue ${release}](${home}
 | --- | --- | --- |
 ${rows.join('\n')}
 
-![GitHub activity over the last year and total public pull requests merged](assets/activity.svg)
+![GitHub activity over the last year and total public pull requests merged](${activityUrl})
 
 **Recent merges** · ${recent.join(' · ')}
 
