@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 
 const login = 'moitrasayan007';
 const home = 'https://github.com/' + login;
@@ -80,10 +80,10 @@ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="960" height="216" view
 ${cells.join('\n')}
 <polyline class="trail" points="${path.join(' ')}" stroke="#ebfffb" stroke-opacity=".82" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="28 1172"/>
 </svg>`;
-// GitHub's relative /raw/ redirect drops query parameters. Link directly so
-// every changed snapshot gets a fresh cache key, even on same-day reruns.
+// GitHub's raw image cache can reuse the same file across query strings.
+// Put the version in the path so a changed map always gets a new URL.
 const imageVersion = createHash('sha256').update(svg + '\n').digest('hex').slice(0, 16);
-const activityUrl = `https://raw.githubusercontent.com/${login}/${login}/main/assets/activity.svg?v=${imageVersion}`;
+const activityUrl = `assets/activity-${imageVersion}.svg`;
 const rows = projects.map(([repo,num,name,summary],i)=>{
   const state=data['r'+i].pullRequest.state.toLowerCase();
   return `| [${name} #${num}](https://github.com/${repo}/pull/${num}) | ${summary} | ${state[0].toUpperCase()+state.slice(1)} |`;
@@ -125,5 +125,15 @@ ${rows.join('\n')}
 
 <sub>Updated ${new Date().toISOString().slice(0,10)} UTC · [How this profile updates](${home}/${login}/blob/main/scripts/refresh.mjs)</sub>
 `;
-writeFileSync('assets/activity.svg',svg+'\n');
+const prior = existsSync('README.md') ? readFileSync('README.md', 'utf8').match(/assets\/activity-[a-f0-9]{16}\.svg/)?.[0] : undefined;
+writeFileSync(activityUrl,svg+'\n');
+writeFileSync('assets/activity.svg',svg+'\n'); // Preserve existing direct links.
 writeFileSync('README.md',readme);
+// Keep the previous map available to readers with a cached README.
+if (prior && prior !== activityUrl) {
+  for (const name of readdirSync('assets')) {
+    if (!/^activity-[a-f0-9]{16}\.svg$/.test(name)) continue;
+    const file = 'assets/' + name;
+    if (file !== activityUrl && file !== prior) unlinkSync(file);
+  }
+}
