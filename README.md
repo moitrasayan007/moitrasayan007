@@ -28,7 +28,7 @@ I build tools for teams running Kubernetes on AWS. I’m particularly interested
 | [Karpenter AWS #10117](https://github.com/aws/karpenter-provider-aws/pull/10117) | Generate the GPU instance table from provider metadata | Open |
 | [Krew #6940](https://github.com/kubernetes-sigs/krew-index/pull/6940) | Submit Podclue to the kubectl plugin index | Closed |
 
-![GitHub activity over the last year and total public pull requests merged](assets/activity-1ace0f2cb62f745b.svg)
+![GitHub activity over the last year and total public pull requests merged](assets/activity-39bb482e4d4512ca.svg)
 
 **Recent merges** · [moitrasayan007/veyra#10](https://github.com/moitrasayan007/veyra/pull/10) · [moitrasayan007/veyra#9](https://github.com/moitrasayan007/veyra/pull/9) · [moitrasayan007/veyra#8](https://github.com/moitrasayan007/veyra/pull/8)
 
