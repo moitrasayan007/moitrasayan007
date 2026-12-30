@@ -26,10 +26,10 @@ I build tools for teams running Kubernetes on AWS. I’m particularly interested
 | [AWS CDK #40275](https://github.com/aws/aws-cdk/pull/40275) | Select a task definition revision for a staged CodeDeploy migration | Open |
 | [Karpenter #3808](https://github.com/kubernetes-sigs/karpenter/pull/3808) | Test the threshold for spot-to-spot consolidation | Open |
 | [Karpenter AWS #10117](https://github.com/aws/karpenter-provider-aws/pull/10117) | Generate the GPU instance table from provider metadata | Open |
-| [Krew #6940](https://github.com/kubernetes-sigs/krew-index/pull/6940) | Submit Podclue to the kubectl plugin index | Open |
+| [Krew #6940](https://github.com/kubernetes-sigs/krew-index/pull/6940) | Submit Podclue to the kubectl plugin index | Closed |
 
 ![GitHub activity over the last year and total public pull requests merged](assets/activity.svg)
 
-**Recent merges** · [moitrasayan007/agentic-gitops-demo#6](https://github.com/moitrasayan007/agentic-gitops-demo/pull/6) · [moitrasayan007/agentic-gitops-demo#1](https://github.com/moitrasayan007/agentic-gitops-demo/pull/1) · [aws-samples/serverless-patterns#1396](https://github.com/aws-samples/serverless-patterns/pull/1396)
+**Recent merges** · [moitrasayan007/veyra#10](https://github.com/moitrasayan007/veyra/pull/10) · [moitrasayan007/veyra#9](https://github.com/moitrasayan007/veyra/pull/9) · [moitrasayan007/veyra#8](https://github.com/moitrasayan007/veyra/pull/8)
 
-<sub>Updated 2026-12-28 UTC · [How this profile updates](https://github.com/moitrasayan007/moitrasayan007/blob/main/scripts/refresh.mjs)</sub>
+<sub>Updated 2026-12-30 UTC · [How this profile updates](https://github.com/moitrasayan007/moitrasayan007/blob/main/scripts/refresh.mjs)</sub>
