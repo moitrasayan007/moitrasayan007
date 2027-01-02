@@ -2,7 +2,7 @@
 <style>@keyframes travel{to{stroke-dashoffset:-1200}}.trail{animation:travel 20s linear infinite}@media(prefers-reduced-motion:reduce){.trail{display:none}}</style>
 <rect width="960" height="216" rx="15" fill="#09182e"/>
 <g fill="#eef7ff" font-family="Arial, sans-serif" font-size="21">
-<text x="30" y="44" font-weight="bold">201 contributions in the past year</text>
+<text x="30" y="44" font-weight="bold">210 contributions in the past year</text>
 <text x="929" y="44" text-anchor="end" fill="#70f3d2">15 public PRs merged overall</text></g>
 <rect x="30" y="74" width="13" height="13" rx="3" fill="#193051"/>
 <rect x="30" y="91" width="13" height="13" rx="3" fill="#193051"/>
@@ -373,5 +373,7 @@
 <rect x="914" y="108" width="13" height="13" rx="3" fill="#70f3d2"/>
 <rect x="914" y="125" width="13" height="13" rx="3" fill="#70f3d2"/>
 <rect x="914" y="142" width="13" height="13" rx="3" fill="#24558f"/>
+<rect x="914" y="159" width="13" height="13" rx="3" fill="#347ed6"/>
+<rect x="914" y="176" width="13" height="13" rx="3" fill="#48c8de"/>
 <polyline class="trail" points="36.5,131.5 53.5,148.5 70.5,165.5 87.5,165.5 104.5,165.5 121.5,148.5 138.5,148.5 155.5,131.5 172.5,114.5 189.5,97.5 206.5,97.5 223.5,97.5 240.5,114.5 257.5,131.5 274.5,148.5 291.5,165.5 308.5,165.5 325.5,165.5 342.5,148.5 359.5,148.5 376.5,131.5 393.5,114.5 410.5,97.5 427.5,97.5 444.5,97.5 461.5,114.5 478.5,131.5 495.5,148.5 512.5,165.5 529.5,165.5 546.5,165.5 563.5,148.5 580.5,148.5 597.5,131.5 614.5,114.5 631.5,97.5 648.5,97.5 665.5,97.5 682.5,114.5 699.5,131.5 716.5,148.5 733.5,148.5 750.5,165.5 767.5,165.5 784.5,165.5 801.5,148.5 818.5,131.5 835.5,114.5 852.5,97.5 869.5,97.5 886.5,97.5 903.5,114.5 920.5,131.5" stroke="#ebfffb" stroke-opacity=".82" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="28 1172"/>
 </svg>
